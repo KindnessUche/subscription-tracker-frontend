@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, Suspense } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Plus,
@@ -119,13 +120,22 @@ export default function DashboardPage() {
                 : `$${totalMonthly.toFixed(2)} / month across ${subscriptions.length} subscription${subscriptions.length === 1 ? "" : "s"}`}
             </p>
           </div>
-          <button
-            onClick={() => setFormOpen(true)}
-            className="flex items-center gap-2 rounded-xl bg-(--ink)] px-4 py-2.5 text-sm font-semibold text-(--paper)] transition hover:bg-(--ink-soft)]"
-          >
-            <Plus className="h-4 w-4" />
-            Add subscription
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/review"
+              className="flex items-center gap-2 rounded-xl border border-(--paper-line)] px-4 py-2.5 text-sm font-semibold text-(--ink)] transition hover:bg-neutral-50"
+            >
+              <Inbox className="h-4 w-4" />
+              Review queue
+            </Link>
+            <button
+              onClick={() => setFormOpen(true)}
+              className="flex items-center gap-2 rounded-xl bg-(--ink)] px-4 py-2.5 text-sm font-semibold text-(--paper)] transition hover:bg-(--ink-soft)]"
+            >
+              <Plus className="h-4 w-4" />
+              Add subscription
+            </button>
+          </div>
         </div>
 
         <div className="mt-6">

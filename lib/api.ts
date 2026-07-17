@@ -76,5 +76,18 @@ export function getToken(): string | null {
 export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
+export interface ReviewQueueItem {
+  id: string;
+  type: "NEW_SUBSCRIPTION" | "PRICE_CHANGE";
+  merchantName: string;
+  amount: number;
+  currency: string;
+  billingCycle: string;
+  previousAmount: number | null;
+  confidenceScore: number | null;
+  rawSnippet: string | null;
+  status: string;
+  createdAt: string;
+}
 
 export default api;
