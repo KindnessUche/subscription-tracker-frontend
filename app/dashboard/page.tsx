@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import api, { getToken, clearToken, Subscription } from "@/lib/api";
 import AddSubscriptionForm from "@/components/AddSubscriptionForm";
+import GmailConnectionCard from "@/components/GmailConnectionCard";
 
 const statusStyles: Record<string, string> = {
   ACTIVE: "bg-(--moss-wash)] text-(--moss)]",
@@ -125,6 +126,19 @@ export default function DashboardPage() {
             <Plus className="h-4 w-4" />
             Add subscription
           </button>
+        </div>
+
+        <div className="mt-6">
+          <Suspense
+            fallback={
+              <div className="flex items-center gap-2 rounded-2xl border border-(--paper-line)] bg-white px-5 py-4 text-sm text-(--bone)]">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Loading...
+              </div>
+            }
+          >
+            <GmailConnectionCard />
+          </Suspense>
         </div>
 
         {loading ? (
